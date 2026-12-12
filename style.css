@@ -1,0 +1,248 @@
+/* ===== KOLORY ===== */
+/* Zapisujemy kolory raz, w jednym miejscu. Zmienisz tutaj = zmieni się wszędzie. */
+:root {
+  --tlo: #faf6ef;            /* kremowe tło strony */
+  --tlo-ciemniejsze: #f1e9dc; /* trochę ciemniejszy krem – kafelki, pasek */
+  --ramka: #ddd0bd;          /* delikatne linie i ramki */
+  --tekst: #2b221c;          /* ciemny, ciepły brąz zamiast czerni */
+  --tekst-przygaszony: #5e5148; /* spokojniejszy tekst, wciąż czytelny */
+  --akcent: #a8401f;         /* cegła / terakota – jedyny mocny kolor */
+  --akcent-ciemny: #86311a;  /* cegła po najechaniu myszką */
+}
+
+/* ===== CAŁA STRONA ===== */
+body {
+  margin: 0;
+  background-color: var(--tlo);
+  color: var(--tekst);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 1.125rem;         /* trochę większy tekst = łatwiej czytać */
+  line-height: 1.6;
+}
+
+/* ===== NAGŁÓWKI ===== */
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+/* ===== LINKI ===== */
+a {
+  color: var(--akcent);
+}
+
+a:hover {
+  color: var(--akcent-ciemny);
+}
+
+/* Wyraźna obwódka, gdy ktoś chodzi po stronie klawiszem Tab */
+a:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 3px;
+}
+
+/* ===== PASEK NA GÓRZE (imię + telefon) ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;             /* na wąskim ekranie telefon zejdzie niżej */
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 1.5rem;
+  background-color: var(--tlo-ciemniejsze);
+  border-bottom: 1px solid var(--ramka);
+}
+
+.topbar-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.topbar-phone {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ===== GÓRA STRONY (HERO) ===== */
+/* Dwie kolumny: szerszy tekst po lewej, węższe miejsce na zdjęcie po prawej */
+.hero {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+}
+
+.hero-label {
+  color: var(--akcent);
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem); /* duży napis, mniejszy na telefonie */
+  margin-bottom: 1.25rem;
+}
+
+.hero-lead {
+  color: var(--tekst-przygaszony);
+  font-size: 1.2rem;
+  max-width: 34em;             /* krótsze linijki czyta się łatwiej */
+  margin: 0 0 2rem;
+}
+
+/* Puste miejsce na zdjęcie – przerywana ramka, żeby było widać, że coś tu trafi */
+.photo-placeholder {
+  aspect-ratio: 4 / 5;
+  border: 2px dashed var(--ramka);
+  border-radius: 6px;
+  background-color: var(--tlo-ciemniejsze);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tekst-przygaszony);
+  font-size: 1rem;
+}
+
+/* ===== PRZYCISK ===== */
+.button {
+  display: inline-block;
+  background-color: var(--akcent);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.85rem 1.6rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.2s; /* płynna zmiana koloru po najechaniu */
+}
+
+.button:hover {
+  background-color: var(--akcent-ciemny);
+  color: #fff;
+}
+
+/* ===== SEKCJE ===== */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+/* Tekst "O mnie" nie rozlewa się na cały ekran */
+.about p {
+  max-width: 38em;
+}
+
+/* ===== USŁUGI: numerowana lista, kafelki różnej wielkości ===== */
+.services {
+  list-style: none;
+  counter-reset: usluga;       /* licznik do numerków 01, 02, 03... */
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.services li {
+  counter-increment: usluga;
+  background-color: var(--tlo-ciemniejsze);
+  border-left: 4px solid var(--ramka);
+  padding: 1.5rem;
+}
+
+/* Numerek nad nazwą usługi */
+.services li::before {
+  content: "0" counter(usluga);
+  display: block;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  color: var(--akcent);
+  margin-bottom: 0.5rem;
+}
+
+.services p {
+  margin: 0;
+  color: var(--tekst-przygaszony);
+}
+
+/* Najważniejsza usługa – większy kafelek na dwa wiersze */
+.services .service-big {
+  grid-row: span 2;
+  border-left-color: var(--akcent);
+}
+
+.service-big h3 {
+  font-size: 1.8rem;
+}
+
+/* Drobne naprawy – szeroki pasek na dwie kolumny */
+.service-wide {
+  grid-column: span 2;
+}
+
+/* ===== KONTAKT ===== */
+.contact {
+  border-top: 1px solid var(--ramka);
+}
+
+.contact-phone {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 1rem 0;
+}
+
+.contact-phone a {
+  text-decoration: none;
+}
+
+/* ===== STOPKA ===== */
+footer {
+  padding: 2rem 1.5rem;
+  color: var(--tekst-przygaszony);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--ramka);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== TELEFON (wąskie ekrany) ===== */
+/* Poniżej 760px wszystko układa się w jedną kolumnę */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;      /* mniejsza przerwa pod górą strony */
+  }
+
+  .photo-placeholder {
+    aspect-ratio: 16 / 10;     /* na telefonie niższy prostokąt */
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .services .service-big,
+  .services .service-wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
